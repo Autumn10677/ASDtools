@@ -389,7 +389,12 @@ class NIST_lines:
         self.df = self.df[~self.df["Acc."].isin(reject_acc)]
 
 
-def draw_aufbau_diagram(N_max=6, save=False, save_dir="", filename=""):
+def draw_aufbau_diagram(
+    N_max: int = 6,
+    save: bool = False,
+    save_dir: str = "",
+    filename: str = "",
+):
     """
     Draws the Aufbau diagram corresponding to
     the last filled s subshell for a given N_max.
@@ -483,7 +488,10 @@ def draw_aufbau_diagram(N_max=6, save=False, save_dir="", filename=""):
     plt.show()
 
 
-def find_filling_order(max_level=5, joined=False):
+def find_filling_order(
+    max_level: int = 5,
+    joined: bool = False,
+) -> list | str:
     """
     Finds the Aufbau filling order up to the
     s subshell with a principal quantum number
@@ -533,7 +541,11 @@ def find_filling_order(max_level=5, joined=False):
     return orbs
 
 
-def find_electronic_config(element, abbreviate=False, sortby="fill order"):
+def find_electronic_config(
+    element: str,
+    abbreviate: bool = False,
+    sortby: str = "fill order",
+) -> str:
     """
     Generates the ground-state electronic
     configuration for a given element. The
@@ -619,7 +631,9 @@ def find_electronic_config(element, abbreviate=False, sortby="fill order"):
     return closest_noble + config
 
 
-def is_subshell_filled(config):
+def is_subshell_filled(
+    config: str,
+) -> bool:
     """
     Determines if a given subshell is filled.
     This function requires the principal quantum
@@ -656,7 +670,9 @@ def fraction_from_float(value):
     return str(Fraction(float(value)).limit_denominator(100))
 
 
-def microstate_matrix_from_config(config):
+def microstate_matrix_from_config(
+    config: str,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, bool]:
     """
     Calculates the matrix describing how
     many possible microconfigurations of
@@ -665,7 +681,7 @@ def microstate_matrix_from_config(config):
 
     Parameters:
     -----------
-    subshell :: str
+    config :: str
         Subshell to generate a state matrix
         for. Should not include the principal
         quantum number.
@@ -751,7 +767,9 @@ def microstate_matrix_from_config(config):
     return state_matrix, (ms_list, ml_list, parity)
 
 
-def find_max_rect(matrix):
+def find_max_rect(
+    matrix: np.ndarray,
+) -> np.ndarray:
     """
     Calculates the largest sub-matrix of non-zero
     entries for a given matrix.
@@ -793,7 +811,10 @@ def find_max_rect(matrix):
     return best_rect
 
 
-def decompose_matrix(matrix, matrix_info):
+def decompose_matrix(
+    matrix: np.ndarray,
+    matrix_info: np.ndarray,
+) -> tuple[np.ndarray, pd.DataFrame]:
     """
     Finds the minimal combination of nonzero
     rectangular sub-matrices that sum to a given
@@ -873,7 +894,9 @@ def decompose_matrix(matrix, matrix_info):
     return layers, df
 
 
-def display_term_symbols(df):
+def display_term_symbols(
+    df: pd.DataFrame,
+):
     """
     Displays all term symbols in a cohesive,
     LaTeX-driven format. The style of the
@@ -916,7 +939,9 @@ def display_term_symbols(df):
             display(Latex(disp_string))
 
 
-def generate_term_symbols(config):
+def generate_term_symbols(
+    config: str,
+):
     """
     Takes an electronic configuration
     and finds all possible term symbols.
@@ -936,19 +961,19 @@ def generate_term_symbols(config):
 
 
 def draw_grotrian_diagram(
-    element,
-    lower_wavelength=0 * u.AA,
-    upper_wavelength=1e7 * u.AA,
-    min_energy=0,
-    max_energy=1e10,
-    min_multiplicity=1,
-    max_multiplicity=10,
-    min_letter="S",
-    max_letter="L",
-    save=False,
-    save_dir="",
-    filename="",
-    update=False,
+    element: str,
+    lower_wavelength: float = 0 * u.AA,
+    upper_wavelength: float = 1e7 * u.AA,
+    min_energy: float = 0,
+    max_energy: float = 1e10,
+    min_multiplicity: int = 1,
+    max_multiplicity: int = 10,
+    min_letter: str = "S",
+    max_letter: str = "L",
+    save: bool = False,
+    save_dir: str = "",
+    filename: str = "",
+    update: bool = False,
 ):
     """
     Queries the NIST ASD for transitions
