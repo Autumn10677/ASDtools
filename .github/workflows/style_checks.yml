@@ -20,4 +20,4 @@ jobs:
 
     - name: Run Black formatter check
       run: |
-        black --check specsuite/*.py
+        black --check ASDtools/*.py
